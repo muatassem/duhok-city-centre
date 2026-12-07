@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Duhok City Centre</title>
+<style>
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+video{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;object-fit:contain;background:#000}
+#tap{position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);padding:12px 20px;border:0;border-radius:999px;background:rgba(255,255,255,.92);color:#111;font:600 16px/1.2 system-ui,-apple-system,sans-serif;white-space:nowrap;cursor:pointer}
+#tap[hidden]{display:none}
+</style>
+</head>
+<body>
+<video id="v" src="duhok-city-centre.mp4" poster="poster.jpg" autoplay muted playsinline preload="auto"></video>
+<button id="tap" type="button">Tap for sound &amp; full screen</button>
+<script>
+{
+  const v = document.getElementById('v');
+  const b = document.getElementById('tap');
+  v.play().catch(() => {});
+  function go() {
+    b.hidden = true;
+    v.muted = false;
+    v.controls = true;
+    v.play().catch(() => {});
+    const el = document.documentElement;
+    try {
+      if (v.webkitEnterFullscreen && !el.requestFullscreen) v.webkitEnterFullscreen();
+      else if (el.requestFullscreen) el.requestFullscreen().then(() => {
+        if (screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(() => {});
+      }).catch(() => { if (v.webkitEnterFullscreen) v.webkitEnterFullscreen(); });
+      else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen();
+    } catch (e) {}
+  }
+  b.addEventListener('click', go);
+  v.addEventListener('click', () => { if (!b.hidden) go(); });
+}
+</script>
+</body>
+</html>
